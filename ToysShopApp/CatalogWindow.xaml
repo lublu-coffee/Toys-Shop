@@ -1,0 +1,53 @@
+﻿<Window x:Class="ToysShopApp.CatalogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToysShopApp"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Icon="Images/icon.ico"
+        FontFamily="Arial"
+        Title="Окно Каталога товаров"
+        MinHeight="450" MinWidth="800"
+        MaxHeight="550" MaxWidth="850"
+        >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel LastChildFill="False">
+            <Image DockPanel.Dock="Left" Style="{StaticResource Logo}"/>
+            <Button Style="{StaticResource Btn}" Click="Exit">Выйти</Button>
+            <TextBlock Text="Каталог товаров" Style="{StaticResource Title}" Width="450" TextAlignment="Center"/>
+            <TextBlock x:Name="currentUserName"/>
+        </DockPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" x:Name="FilterBlock" Visibility="Hidden">
+            <GroupBox Header="Поиск">
+                <TextBox x:Name="Search" Width="100" TextChanged="SearchChanged"/>
+            </GroupBox>
+            <GroupBox Header="Фильтрация">
+                <ComboBox x:Name="Filtration" Width="100" SelectionChanged="SortOrFilterChanged"/>
+            </GroupBox>
+            <GroupBox Header="Сортировка">
+                <ComboBox x:Name="Sorting" Width="100" SelectionChanged="SortOrFilterChanged"/>
+            </GroupBox>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2">
+            <ListView x:Name="CatalogList"/>
+        </ScrollViewer>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="3" HorizontalAlignment="Center">
+            <Button Style="{StaticResource Btn}" x:Name="AddBtn"
+                    IsEnabled="False" Visibility="Hidden" Click="AddProduct">Добавить товар</Button>
+            <Button Style="{StaticResource Btn}" x:Name="ShowOrderBtn" Click="ShowOrders"
+                    IsEnabled="False" Visibility="Hidden" Width="Auto">Просмотреть Заказы</Button>
+        </StackPanel>
+    </Grid>
+</Window>

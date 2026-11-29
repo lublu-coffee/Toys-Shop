@@ -1,0 +1,39 @@
+﻿<Window x:Class="ToysShopApp.AddEditOrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToysShopApp"
+        mc:Ignorable="d"
+        Icon="Images/icon.ico"
+        FontFamily="Arial"
+        WindowStartupLocation="CenterScreen"
+        Title="Добавление заказа" MinHeight="350"
+        MinWidth="300" MaxHeight="400" MaxWidth="350">
+    <StackPanel>
+        <GroupBox Header="Артикул">
+            <TextBlock x:Name="Articul" Text="Добавиться автоматически"/>
+        </GroupBox>
+
+        <GroupBox Header="Статус">
+            <ComboBox x:Name="StatusCombo"/>
+        </GroupBox>
+
+        <GroupBox Header="Адрес">
+            <ComboBox x:Name="AddressCombo"/>
+        </GroupBox>
+
+        <GroupBox Header="Дата заказа">
+            <DatePicker x:Name="DateOrder"/>
+        </GroupBox>
+
+        <GroupBox Header="Дата получения">
+            <DatePicker x:Name="DateDelivery"/>
+        </GroupBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Click="Save" Style="{StaticResource Btn}">Сохранить</Button>
+            <Button Click="Exit" Style="{StaticResource Btn}">Выйти</Button>
+        </StackPanel>
+    </StackPanel>
+</Window>

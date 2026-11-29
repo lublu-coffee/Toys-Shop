@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="ToysShopApp.OrderControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ToysShopApp"
+             mc:Ignorable="d" 
+             FontFamily="Arial"
+             MouseDoubleClick="EditOrder"
+             d:DesignHeight="100" d:DesignWidth="700" MinWidth="700" MaxWidth="700">
+    <Border x:Name="border" BorderBrush="Black" BorderThickness="2">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock x:Name="Articul"/>
+                <TextBlock x:Name="Status"/>
+                <TextBlock x:Name="Address"/>
+                <TextBlock x:Name="OrderDate"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Grid.Column="1" Style="{StaticResource Title}"
+                       x:Name="DeliveryDate" VerticalAlignment="Center"/>
+                <Button x:Name="DeleteBtn" Click="Delete" VerticalAlignment="Bottom"
+                        Visibility="Hidden" IsEnabled="False"
+                        Style="{StaticResource Btn}" Width="50">Удалить</Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

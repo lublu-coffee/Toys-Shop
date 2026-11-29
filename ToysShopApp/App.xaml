@@ -1,0 +1,28 @@
+﻿<Application x:Class="ToysShopApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ToysShopApp"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="additionColor" Color="#F5DEB3"/>
+        <SolidColorBrush x:Key="accentColor" Color="#DEB887"/>
+        <Style TargetType="Image" x:Key="Logo">
+            <Setter Property="Source" Value="Images/icon.png"/>
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="Title">
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="Foreground" Value="{StaticResource additionColor}"/>
+        </Style>
+
+        <Style TargetType="Button" x:Key="Btn">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Background" Value="{StaticResource accentColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        
+    </Application.Resources>
+</Application>

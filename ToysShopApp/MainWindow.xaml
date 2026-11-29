@@ -1,0 +1,40 @@
+﻿<Window x:Class="ToysShopApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToysShopApp"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Icon="Images/icon.ico"
+        FontFamily="Arial"
+        Title="Окно Авторизации"
+        MinHeight="250" MinWidth="400" MaxHeight="300" MaxWidth="450">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel>
+            <Image DockPanel.Dock="Left" Style="{StaticResource Logo}"/>
+            <TextBlock Text="Авторизация" Width="150" Style="{StaticResource Title}"/>
+        </DockPanel>
+
+        <StackPanel Grid.Row="1">
+            <GroupBox Header="Логин">
+                <TextBox x:Name="UserLogin"/>
+            </GroupBox>
+            <GroupBox Header="Пароль">
+                <TextBox x:Name="UserPassword"/>
+            </GroupBox>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+            <Button Style="{StaticResource Btn}" Click="Login">Войти</Button>
+            <Button Style="{StaticResource Btn}" Click="EnterGuest">Войти как гость</Button>
+            <Button Style="{StaticResource Btn}" Click="Exit">Закрыть</Button>
+        </StackPanel>
+    </Grid>
+</Window>
